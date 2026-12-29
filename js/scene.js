@@ -73,7 +73,8 @@
   const boundary = $('boundary');
 
   // The basemap with its crosses, numbers and place names moves as one piece, showing the datum difference. It starts
-  // where the red sheet starts, and lands on the blue rings by the same slide and twist.
+  // where the red sheet starts, and lands on the blue rings by the same slide and twist. On the way it
+  // overshoots west by plate (mm, negative), then drifts back east to show plate tectonic motion.
   const grounds = [$('ground'), $('labels')];
   for (const g of grounds) g.style.transformOrigin = `${X + (C.pivotMm.x + S.startMm + S.slideMm) * k}px ${Y + C.pivotMm.y * k}px`;
   // Marks 5 and 6 also drift on their own, which is what makes them outliers.
@@ -82,9 +83,9 @@
     return m.outlier ? [(to[0] - m.itrf[0]) * k, (to[1] - m.itrf[1]) * k] : null;
   });
   const crosses = [...$('marks').children], numbers = [...$('labels').children];
-  function moveGround(q) {
+  function moveGround(q, plate) {
     const back = 1 - q;
-    for (const g of grounds) g.style.transform = `translate(${-S.slideMm * k * back}px,0) rotate(${-S.twistDeg * back}deg)`;
+    for (const g of grounds) g.style.transform = `translate(${(plate - S.slideMm * back) * k}px,0) rotate(${-S.twistDeg * back}deg)`;
     drift.forEach((d, i) => {
       if (d) for (const el of [crosses[i], numbers[i]]) el.setAttribute('transform', `translate(${d[0] * back} ${d[1] * back})`);
     });
@@ -100,7 +101,7 @@
       blue.hidden = m.blue === 'hardware';
       $('slider').hidden = m.slider === 'hardware';
 
-      moveGround(s['lcd.map']);
+      moveGround(s['lcd.map'], s['lcd.plate']);
 
       const g = s['lcd.match'], expand = g > 0 && g < 1 ? g : 0;   // one outward ring as they meet
       pulses.forEach(c => c.setAttribute('r', r0 + expand * 34));

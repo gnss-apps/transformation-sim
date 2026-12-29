@@ -14,7 +14,7 @@ body { display: flex; flex-direction: column; background: var(--night); color: v
 #ground { inset: 0; will-change: transform; }
 #ground > * { position: absolute; }
 /* Larger than the stage, so no edge shows while the ground slides and turns */
-#basemap { left: -150px; top: -40px; width: 2090px; height: 1250px; max-width: none; }
+#basemap { left: -150px; top: -40px; width: 2130px; height: 1250px; max-width: none; }
 .place { font-size: 26px; font-weight: 600; color: #fff; opacity: .85; transform: translate(-50%, -50%); text-shadow: 0 0 6px #000, 0 0 14px #000; }
 
 /* The sheets mix only with each other, so red on blue gives a clean purple over any map colour. */

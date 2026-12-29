@@ -1,5 +1,5 @@
 // Keeps a copy of the demo for offline use. Tries the server first, so edits show up on reload.
-const CACHE = 'alignment-demo-v11';
+const CACHE = 'alignment-demo-v12';
 const FILES = ['./', 'index.html', 'style.css', 'manifest.webmanifest',
   'js/config.js', 'js/geodata.js', 'js/devices.js', 'js/player.js', 'js/scene.js', 'js/app.js',
   'assets/basemap.webp', 'assets/icon-192.png', 'assets/icon-512.png',

@@ -1,6 +1,6 @@
 # Coordinate Alignment Demo, phase 1
 
-The basemap starts with its crosses on the red rings, then moves onto the blue ring positions before the blue sheet lights. The move stands for the difference between the Revised Kertau datum (Everest 1830 ellipsoid) and the ITRF2020 datum (GRS80 ellipsoid). The red sheet slides 40 mm west and turns 4° anticlockwise in one linked move, as the ER1's centre bar makes it do. 8 of the 10 marks line up; marks 5 and 6 do not and are left out.
+The basemap starts with its crosses on the red rings, then moves onto the blue ring positions before the blue sheet lights. The move stands for the difference between the Revised Kertau datum (Everest 1830 ellipsoid) and the ITRF2020 datum (GRS80 ellipsoid). It first overshoots 12 mm west, then drifts back east to show plate tectonic motion (`plateMm` in `js/config.js`, hugely exaggerated). The red sheet slides 40 mm west and turns 4° anticlockwise in one linked move, as the ER1's centre bar makes it do. 8 of the 10 marks line up; marks 5 and 6 do not and are left out.
 
 This is a fully on-screen version of the Revised Kertau to ITRF2020 demo. The red sheet, the blue sheet and the slider are simulated; the basemap and the green line are what the LCD will keep showing in phase 2.
 
