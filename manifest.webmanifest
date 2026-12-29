@@ -1,0 +1,16 @@
+{
+  "name": "Coordinate Alignment Demo",
+  "short_name": "Alignment Demo",
+  "description": "Revised Kertau to ITRF2020 alignment for Singapore and Peninsular Malaysia",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a1a2b",
+  "theme_color": "#0a1a2b",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

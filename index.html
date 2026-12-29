@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coordinate Alignment Demo</title>
+<meta name="theme-color" content="#0a1a2b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view">
+  <div id="stage">
+    <div id="ground">
+      <img id="basemap" src="assets/basemap.webp" alt="Satellite map of Singapore, southern Peninsular Malaysia and the Riau islands">
+      <div class="place" style="left:1239px;top:300px">Peninsular Malaysia</div>
+      <div class="place" style="left:1449px;top:800px">Singapore</div>
+      <svg id="marks" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    </div>
+    <svg id="overlay" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div id="sheets"><div id="sheet-blue" class="sheet blue"></div><div id="sheet-red" class="sheet red"></div></div>
+    <svg id="labels" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div id="boundary-label">72-point boundary in the Johor Strait</div>
+    <div id="slider">
+      <div class="rail"></div><div class="rail low"></div>
+      <div id="arm"></div><div id="carriage"></div>
+    </div>
+    <div id="caption" aria-live="polite"><h1 id="title"></h1><p id="text"></p></div>
+    <div id="credit">Offsets are exaggerated for display. Map: © ESA WorldCover project, contains modified Copernicus Sentinel data (2021)</div>
+  </div>
+</main>
+
+<div id="controls">
+  <button id="play" class="primary" type="button">Start</button>
+  <button id="reset" type="button">Reset</button>
+  <div id="steps" hidden role="group" aria-label="Jump to a step"></div>
+  <label class="check"><input id="loop" type="checkbox"> Loop</label>
+  <button id="setup" hidden type="button" aria-expanded="false" aria-controls="panel">Hardware</button>
+  <button id="full" type="button">Full screen</button>
+</div>
+
+<aside id="panel" aria-label="Hardware" hidden>
+  <header><h2>Hardware</h2><button id="panel-close" type="button">Close</button></header>
+  <p id="hw-note"></p>
+  <div id="devices"></div>
+  <h3>Commands</h3>
+  <ol id="log"></ol>
+</aside>
+
+<script src="js/config.js"></script>
+<script src="js/geodata.js"></script>
+<script src="js/devices.js"></script>
+<script src="js/player.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
